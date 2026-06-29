@@ -75,6 +75,8 @@ def tokenize_into_shards(
     """Returns (train_shard_paths, eval_shard_path_or_None)."""
     import time as _time
 
+import utils.transport
+import utils.session
     tok = get_tokenizer()
     stream = synthetic_stream(seed) if source == "synthetic" else fineweb_edu_stream()
     out_dir.mkdir(parents=True, exist_ok=True)
